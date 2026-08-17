@@ -36,7 +36,7 @@ const PROJECTS: Project[] = [
     updatedAt: '2026-05-13',
   },
   {
-    slug: 'dreamweaver', name: 'DreamWeaver — Dream Interpretation AI',
+    slug: 'dreamweaver', name: 'DreamWeaver — Lucid-ise your dream - Forever!!!',
     description: 'AI-powered dream interpretation app — Jungian analysis via Gemini, Stable Diffusion visuals, credit system, and Stripe. Rebuilt from Express+Firebase to Cloudflare Worker.',
     longDescription: 'DreamWeaver is a reverie-as-a-service app for interpreting dreams using Jungian analysis. Submit a dream, and the Worker sends it to Gemini AI for a rich interpretation. Optionally generates dream visuals via HuggingFace Stable Diffusion with Pollinations.ai fallback. Features a Peek Board for collective unconscious signal analysis, a Summary Oracle for synthesizing dream patterns, and a credit-based system (1 credit per interpretation, 50 free on registration).\\n\\nOriginally built as an Express server + Firebase app, rebuilt from scratch as a Cloudflare Worker with Hono, D1 for persistence, and the React frontend served as static assets.',
     tags: ['Hono', 'D1', 'Gemini', 'HuggingFace', 'React', 'Vite', 'Stripe', 'Cloudflare Workers'],
@@ -47,9 +47,9 @@ const PROJECTS: Project[] = [
     updatedAt: '2026-05-13',
   },
   {
-    slug: 'dream-consort', name: 'Dream Consort — AI Dream Interpretation',
+    slug: 'dream-consort', name: 'Dream Consort - AI Mystic Lunatic',
     description: 'AI dream interpretation with multiple psychological lenses (Jung, Laozi, Paul, Valentinus). 15 free credits on signup, credit packs via Stripe.',
-    longDescription: 'Dream Consort is a PWA for AI-powered dream interpretation through multiple psychological and spiritual lenses: Jungian archetypes, Laozi (Taoist), Paul (Biblical), and Valentinus (Gnostic). Each lens offers a unique perspective on the same dream. Features 15 free credits on signup, with credit packs via Stripe ($4.99/30cr, $9.99/100cr, $19.99/300cr). Built as a Cloudflare Worker with Hono, D1, and React + Vite frontend.',
+    longDescription: 'Dream Consort is a kaleidoscopic dream oracle for the sleepless and the outcast, where only the beautifully ungovernable can read the weather inside your troubled mind. It interprets dreams through multiple psychological and spiritual lenses: Jungian archetypes, Laozi (Taoist), Paul (Biblical), and Valentinus (Gnostic), letting each lens cast a different color across the same midnight vision. Features 15 free credits on signup, with credit packs via Stripe ($4.99/30cr, $9.99/100cr, $19.99/300cr). Built as a Cloudflare Worker with Hono, D1, and React + Vite frontend.',
     tags: ['Hono', 'D1', 'OpenRouter', 'React', 'Vite', 'Stripe', 'Cloudflare Workers', 'PWA'],
     techStack: ['Hono (Workers API)', 'Cloudflare D1 (SQLite)', 'OpenRouter (multi-model AI)', 'React + Vite (frontend)', 'Stripe Checkout'],
     features: ['Multi-lens dream interpretation (Jung, Laozi, Paul, Valentinus)', '15 free credits on signup', 'Credit packs via Stripe ($4.99/30cr, $9.99/100cr, $19.99/300cr)', 'Dream history saved in D1', 'Username/password auth with JWT', 'PWA with dark theme'],
@@ -58,13 +58,13 @@ const PROJECTS: Project[] = [
     updatedAt: '2026-05-17',
   },
   {
-    slug: 'nocative', name: 'Nocative (Fiction Platform)',
+    slug: 'nocative', name: 'Fiction Hall - A Reflection of your inner temples',
     description: 'Full fiction writing platform — create collections, write chapters, TOTP, security Q&A, Stripe paywall. React + Hono Workers + D1.',
     longDescription: 'A complete fiction-writing platform rebuilt from nocative.com. Authors create collections (stories), write chapters in a rich editor (ReactQuill), set per-collection rental/permanent pricing ($14+/yr, $21+/perm), toggle chapters free/premium with a 3-free-chapter minimum. Readers browse notes/collections, like chapters, unlock premium content via Stripe. Features TOTP 2FA, security-question account recovery, live username/display checks, and theme support. All existing MySQL data migrated to D1.\n\nStack: React + Vite SPA on Cloudflare Workers Assets, Hono backend with D1 SQLite, Stripe Checkout Sessions, bcryptjs auth, ReactQuill editor, React Router SPA.',
     tags: ['Hono', 'D1', 'React', 'Vite', 'Stripe', 'TOTP', 'Cloudflare Workers'],
     techStack: ['Hono (Workers API)', 'Cloudflare D1 (SQLite)', 'React + Vite (frontend)', 'Stripe Checkout Sessions', 'ReactQuill (rich text editor)', 'bcryptjs (password hashing)', 'TOTP (custom implementation)'],
     features: ['Collection creation with genres/labels', 'Rich text chapter editor with autosave polling', 'Per-collection pricing ($14+/yr rental, $21+/perm)', 'Free/premium chapter toggle (3 free minimum)', 'Stripe paywall for premium content', 'TOTP two-factor authentication', 'Security Q&A account recovery', 'Live username/display availability check', 'Like/heart system for chapters', 'Recent views tracking on profile', 'Author chapter list on profile', 'Dark/light theme toggle', 'Full Terms & Privacy pages from nocative.com'],
-    url: 'https://nocative.pendia-community.workers.dev',
+    url: 'https://nocative.pendia-community.workers.dev/why',
     status: 'live',
     updatedAt: '2026-05-12',
   },
@@ -304,13 +304,13 @@ const PROJECTS: Project[] = [
     updatedAt: '2026-05-11',
   },
   {
-    slug: 'storytime', name: 'StoryTime — AI Storytelling',
+    slug: 'fable-maker', name: 'Fable Maker - Pipe Dream built on Moon',
     description: 'AI storytelling — generates text, images, and narrated MP3 stories via OpenRouter + Fal.ai + ElevenLabs. Rebuilt as Cloudflare Worker.',
     longDescription: 'An AI-powered storytelling platform rebuilt from Next.js to a Cloudflare Worker. Input a prompt, and the worker generates a complete story via OpenRouter (Gemini), illustrations via Fal.ai (Flux Schnell), and audio narration via ElevenLabs. Supports three output tiers: TEXT_ONLY (5 credits), TEXT_IMAGE_PDF (20 credits), TEXT_IMAGE_AUDIO_MP4 (50 credits). Downloadable in TXT, MD, or MP3 formats. Credit packs via Stripe ($5/100cr, $20/500cr, $50/1500cr).\\n\\nStack: Hono on Cloudflare Workers API + D1 + R2, OpenRouter (text), Fal.ai (images), ElevenLabs (TTS), Stripe (payments).',
     tags: ['Hono', 'D1', 'R2', 'OpenRouter', 'Fal.ai', 'ElevenLabs', 'Stripe', 'Cloudflare Workers'],
     techStack: ['Hono (Workers API)', 'Cloudflare D1 (SQLite)', 'Cloudflare R2 (object storage)', 'OpenRouter (Gemini text generation)', 'Fal.ai (Flux Schnell image generation)', 'ElevenLabs (TTS narration)', 'Stripe Checkout Sessions'],
     features: ['AI story generation from prompt (OpenRouter Gemini)', 'Scene-based image generation via Fal.ai Flux Schnell', 'Audio narration via ElevenLabs TTS', 'Multiple output types: text, text+images, full narrated story', 'Credit system with Stripe purchase ($5/100cr, $20/500cr, $50/1500cr)', 'Download as TXT, MD, or MP3', 'Custom JWT auth (no third-party auth)'],
-    url: 'https://storytime-api.pendia-community.workers.dev',
+    url: 'https://fable-maker.pendia-community.workers.dev/',
     status: 'live',
     updatedAt: '2026-05-13',
   },
@@ -557,15 +557,15 @@ const PROJECTS: Project[] = [
     updatedAt: '2026-03-27',
   },
   {
-    slug: 'kinetic-raas-api', name: 'Kinetic RaaS',
-    description: 'Robot-as-a-Service API — MQTT telemetry, zkSNARK proofs, Lemon Squeezy payments. Hono + SQLite.',
-    longDescription: 'A Robot-as-a-Service API for managing telemetry, proof verification, and payments for autonomous robots. Uses MQTT for real-time telemetry streaming, zkSNARKs for zero-knowledge proof verification, and Lemon Squeezy for payment processing.',
-    tags: ['Hono', 'MQTT', 'zkSNARKs', 'IoT'],
-    techStack: ['Hono', 'MQTT', 'zkSNARKs', 'Lemon Squeezy', 'SQLite'],
-    features: ['MQTT telemetry ingestion', 'zkSNARK proof verification', 'Lemon Squeezy payments', 'Robot fleet management', 'Real-time dashboard'],
-    url: null,
-    status: 'in-development',
-    updatedAt: '2026-03-26',
+    slug: 'outside-docker', name: 'OutsideDocker',
+    description: 'Event-chain integrity for human documents and machine logs — cryptographic proofs that records were captured and never altered.',
+    longDescription: 'OutsideDocker is a time-series record integrity and verification system for human documents and machine logs. It preserves the order of events and proves that records were not inserted, deleted, or reordered after capture. SHA-256 protects content integrity, hash chains protect sequence integrity, Merkle roots create batch proofs, and Polygon anchoring gives the platform an immutable external commitment.\n\nOutsideDocker supports two tracks: human document events for legal, insurance, logistics, healthcare, and audit workflows, and machine records for robots, automation lines, drones, IoT systems, ROS, MQTT, PLC, and SCADA logs. It is deliberately zero-AI: the core product is cryptography, HTTP APIs, Cloudflare Workers, and D1. It proves capture integrity, not the inherent truthfulness of the original content.',
+    tags: ['Hono', 'Cloudflare Workers', 'D1', 'SHA-256', 'Hash Chains', 'Polygon'],
+    techStack: ['TypeScript + Hono (Workers API)', 'Cloudflare D1 (SQLite)', 'SHA-256 and hash-chain proofs', 'Merkle trees', 'Polygon anchoring', 'React + Vite (dashboard)'],
+    features: ['Human document event capture via Track H', 'Machine log capture via Track M', 'SHA-256 content integrity proofs', 'Hash-chain sequence integrity', 'Merkle proof generation and Polygon anchoring', 'Public verification flow', 'Chain-of-custody PDF reports', 'API keys and passcode-protected records'],
+    url: 'https://outside-docker-sol-app.pendia-community.workers.dev/',
+    status: 'live',
+    updatedAt: '2026-08-16',
   },
   {
     slug: 'cli2web', name: 'CLI2WEB',
@@ -614,11 +614,20 @@ const PROJECTS: Project[] = [
 
 ]
 
+const FEATURED_SLUGS = ['dream-consort', 'dreamweaver', 'fable-maker', 'nocative', 'outside-docker']
+
 // ── GET /api/projects ────────────────────
 app.get('/api/projects', (c) => {
   const compact = PROJECTS.map(({ longDescription, techStack, features, ...rest }) => ({ ...rest }))
   // Sort: live first (by updatedAt desc), then in-development (by updatedAt desc)
   compact.sort((a, b) => {
+    const featuredA = FEATURED_SLUGS.indexOf(a.slug)
+    const featuredB = FEATURED_SLUGS.indexOf(b.slug)
+    if (featuredA !== -1 || featuredB !== -1) {
+      if (featuredA === -1) return 1
+      if (featuredB === -1) return -1
+      return featuredA - featuredB
+    }
     if (a.status !== b.status) {
       return a.status === 'live' ? -1 : 1
     }
