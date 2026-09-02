@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 
 interface Project {
   slug: string
@@ -23,6 +25,16 @@ interface Comment {
   created_at: string
 }
 
+interface Announcement {
+  id: string
+  project_slug: string
+  title: string
+  content: string
+  media_key: string | null
+  media_alt: string | null
+  created_at: string
+}
+
 const CC = 'gluecreator'
 
 const STATUS_STYLES: Record<string, { bg: string; color: string; label: string }> = {
@@ -34,6 +46,8 @@ export default function ProjectPage() {
   const { slug } = useParams<{ slug: string }>()
   const [project, setProject] = useState<Project | null>(null)
   const [comments, setComments] = useState<Comment[]>([])
+  const [announcements, setAnnouncements] = useState<Announcement[]>([])
+  const [activeTab, setActiveTab] = useState<'chat' | 'announcements'>('chat')
   const [author, setAuthor] = useState('')
   const [content, setContent] = useState('')
   const [creatorSecret, setCreatorSecret] = useState('')
@@ -46,12 +60,19 @@ export default function ProjectPage() {
   useEffect(() => {
     fetch(`/api/projects/${slug}`).then(r => r.json()).then(setProject)
     loadComments()
+    loadAnnouncements()
   }, [slug])
 
   const loadComments = () => {
     fetch(`/api/projects/${slug}/comments`)
       .then(r => r.json())
       .then(setComments)
+  }
+
+  const loadAnnouncements = () => {
+    fetch(`/api/projects/${slug}/announcements`)
+      .then(r => r.json())
+      .then(setAnnouncements)
   }
 
   useEffect(() => {
@@ -150,56 +171,104 @@ export default function ProjectPage() {
           </ul>
         </div>
 
-        {/* Comment form */}
-        <div style={s.commentBox}>
-          <h3 style={{ marginBottom: '12px' }}>💬 Leave a comment</h3>
-          <input style={s.input} placeholder="Your name" value={author} onChange={e => setAuthor(e.target.value)} />
-          {showCreator && (
-            <input style={{ ...s.input, border: '1px solid #e67e22' }} type="password" placeholder="Creator secret (to reply as creator)" value={creatorSecret} onChange={e => setCreatorSecret(e.target.value)} />
-          )}
-          <textarea style={s.textarea} placeholder="Your message..." value={content} onChange={e => setContent(e.target.value)} rows={3} />
-          {error && <div style={s.error}>{error}</div>}
-          <button style={s.btn} onClick={() => postComment()}>Post Comment</button>
-        </div>
+        <section style={s.board} aria-label="Project board">
+          <div style={s.tabs} role="tablist" aria-label="Project board views">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'chat'}
+              style={{ ...s.tab, ...(activeTab === 'chat' ? s.tabActive : {}) }}
+              onClick={() => setActiveTab('chat')}
+            >
+              Chat
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'announcements'}
+              style={{ ...s.tab, ...(activeTab === 'announcements' ? s.tabActive : {}) }}
+              onClick={() => setActiveTab('announcements')}
+            >
+              Announcements {announcements.length > 0 && `(${announcements.length})`}
+            </button>
+          </div>
 
-        {/* Comments */}
-        <div style={s.commentSection}>
-          <h3 style={{ marginBottom: '16px' }}>💬 {comments.length} {comments.length === 1 ? 'Comment' : 'Comments'}</h3>
-          {topComments.length === 0 && <p style={{ color: '#999', fontSize: '14px' }}>No comments yet. Be the first!</p>}
-
-          {topComments.map(c => (
-            <div key={c.id} style={s.comment}>
-              <div style={s.commentHeader}>
-                <strong>{c.author}</strong>
-                {!!c.is_creator && <span style={s.creatorBadge}>🧑‍💻 Creator</span>}
-                <span style={s.time}>{new Date(c.created_at).toLocaleDateString()}</span>
+          {activeTab === 'chat' ? (
+            <>
+              <div style={s.commentBox}>
+                <h3 style={{ marginBottom: '12px' }}>💬 Leave a comment</h3>
+                <input style={s.input} placeholder="Your name" value={author} onChange={e => setAuthor(e.target.value)} />
+                {showCreator && (
+                  <input style={{ ...s.input, border: '1px solid #e67e22' }} type="password" placeholder="Creator secret (to reply as creator)" value={creatorSecret} onChange={e => setCreatorSecret(e.target.value)} />
+                )}
+                <textarea style={s.textarea} placeholder="Your message..." value={content} onChange={e => setContent(e.target.value)} rows={3} />
+                {error && <div style={s.error}>{error}</div>}
+                <button style={s.btn} onClick={() => postComment()}>Post Comment</button>
               </div>
-              <p style={s.commentText}>{c.content}</p>
 
-              {replies(c.id).map(r => (
-                <div key={r.id} style={s.reply}>
-                  <div style={s.commentHeader}>
-                    <strong>{r.author}</strong>
-                    {!!r.is_creator && <span style={s.creatorBadge}>🧑‍💻 Creator</span>}
-                    <span style={s.time}>{new Date(r.created_at).toLocaleDateString()}</span>
+              <div style={s.commentSection}>
+                <h3 style={{ marginBottom: '16px' }}>💬 {comments.length} {comments.length === 1 ? 'Comment' : 'Comments'}</h3>
+                {topComments.length === 0 && <p style={{ color: '#999', fontSize: '14px' }}>No comments yet. Be the first!</p>}
+
+                {topComments.map(c => (
+                  <div key={c.id} style={s.comment}>
+                    <div style={s.commentHeader}>
+                      <strong>{c.author}</strong>
+                      {!!c.is_creator && <span style={s.creatorBadge}>🧑‍💻 Creator</span>}
+                      <span style={s.time}>{new Date(c.created_at).toLocaleDateString()}</span>
+                    </div>
+                    <p style={s.commentText}>{c.content}</p>
+
+                    {replies(c.id).map(r => (
+                      <div key={r.id} style={s.reply}>
+                        <div style={s.commentHeader}>
+                          <strong>{r.author}</strong>
+                          {!!r.is_creator && <span style={s.creatorBadge}>🧑‍💻 Creator</span>}
+                          <span style={s.time}>{new Date(r.created_at).toLocaleDateString()}</span>
+                        </div>
+                        <p style={s.commentText}>{r.content}</p>
+                      </div>
+                    ))}
+
+                    <button style={s.replyBtn} onClick={() => setReplyingTo(replyingTo === c.id ? null : c.id)}>
+                      {replyingTo === c.id ? 'Cancel' : '↩ Reply'}
+                    </button>
+                    {replyingTo === c.id && (
+                      <div style={{ marginTop: '8px' }}>
+                        <input style={s.input} placeholder="Your name" value={replyAuthor} onChange={e => setReplyAuthor(e.target.value)} />
+                        <textarea style={s.textarea} placeholder="Reply..." value={replyContent} onChange={e => setReplyContent(e.target.value)} rows={2} />
+                        <button style={{ ...s.btn, fontSize: '13px', padding: '8px 16px' }} onClick={() => postComment(c.id)}>Post Reply</button>
+                      </div>
+                    )}
                   </div>
-                  <p style={s.commentText}>{r.content}</p>
-                </div>
+                ))}
+              </div>
+            </>
+          ) : (
+            <div style={s.announcementSection}>
+              {announcements.length === 0 ? (
+                <p style={s.emptyAnnouncements}>No announcements yet.</p>
+              ) : announcements.map(announcement => (
+                <article key={announcement.id} style={s.announcement}>
+                  <div style={s.announcementHeader}>
+                    <h3 style={s.announcementTitle}>{announcement.title}</h3>
+                    <time style={s.time}>{new Date(announcement.created_at).toLocaleDateString()}</time>
+                  </div>
+                  {announcement.media_key && (
+                    <img
+                      src={`/api/announcement-media/${encodeURIComponent(announcement.media_key)}`}
+                      alt={announcement.media_alt || ''}
+                      style={s.announcementMedia}
+                    />
+                  )}
+                  <div style={s.markdown}>
+                    <ReactMarkdown remarkPlugins={[remarkGfm]}>{announcement.content}</ReactMarkdown>
+                  </div>
+                </article>
               ))}
-
-              <button style={s.replyBtn} onClick={() => setReplyingTo(replyingTo === c.id ? null : c.id)}>
-                {replyingTo === c.id ? 'Cancel' : '↩ Reply'}
-              </button>
-              {replyingTo === c.id && (
-                <div style={{ marginTop: '8px' }}>
-                  <input style={s.input} placeholder="Your name" value={replyAuthor} onChange={e => setReplyAuthor(e.target.value)} />
-                  <textarea style={s.textarea} placeholder="Reply..." value={replyContent} onChange={e => setReplyContent(e.target.value)} rows={2} />
-                  <button style={{ ...s.btn, fontSize: '13px', padding: '8px 16px' }} onClick={() => postComment(c.id)}>Post Reply</button>
-                </div>
-              )}
             </div>
-          ))}
-        </div>
+          )}
+        </section>
       </div>
     </div>
   )
@@ -225,6 +294,10 @@ const s: Record<string, React.CSSProperties> = {
   techPurpose: { fontSize: '12px', color: '#777' },
   featureList: { margin: 0, paddingLeft: '20px' },
   featureItem: { fontSize: '14px', color: '#444', lineHeight: 1.8, marginBottom: '4px' },
+  board: { marginBottom: '16px' },
+  tabs: { display: 'flex', gap: '4px', padding: '4px', background: '#e9e9e9', borderRadius: '8px', marginBottom: '12px', width: 'fit-content' },
+  tab: { border: 'none', background: 'transparent', color: '#666', borderRadius: '6px', padding: '8px 14px', fontSize: '14px', fontWeight: 600, cursor: 'pointer' },
+  tabActive: { background: '#fff', color: '#333', boxShadow: '0 1px 3px rgba(0,0,0,0.12)' },
   commentBox: { background: '#fff', borderRadius: '12px', padding: '20px', marginBottom: '16px', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' },
   input: { width: '100%', padding: '10px', border: '1px solid #ddd', borderRadius: '6px', fontSize: '14px', marginBottom: '8px', boxSizing: 'border-box' as const },
   textarea: { width: '100%', padding: '10px', border: '1px solid #ddd', borderRadius: '6px', fontSize: '14px', marginBottom: '8px', boxSizing: 'border-box' as const, resize: 'vertical' as const, fontFamily: 'inherit' },
@@ -238,4 +311,11 @@ const s: Record<string, React.CSSProperties> = {
   commentText: { fontSize: '14px', color: '#333', lineHeight: 1.5 },
   reply: { marginLeft: '24px', borderLeft: '2px solid #eee', paddingLeft: '16px', marginTop: '8px' },
   replyBtn: { background: 'none', border: 'none', color: '#5469d4', cursor: 'pointer', fontSize: '12px', marginTop: '4px', padding: 0 },
+  announcementSection: { background: '#fff', borderRadius: '12px', padding: '24px', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' },
+  emptyAnnouncements: { color: '#999', fontSize: '14px', margin: 0 },
+  announcement: { borderBottom: '1px solid #eee', paddingBottom: '24px', marginBottom: '24px' },
+  announcementHeader: { display: 'flex', gap: '16px', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: '12px' },
+  announcementTitle: { fontSize: '18px', margin: 0, color: '#222' },
+  announcementMedia: { display: 'block', maxWidth: '100%', maxHeight: '480px', objectFit: 'contain' as const, borderRadius: '8px', marginBottom: '16px', background: '#f5f5f5' },
+  markdown: { fontSize: '14px', color: '#333', lineHeight: 1.7 },
 }

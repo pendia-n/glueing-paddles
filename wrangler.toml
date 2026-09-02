@@ -10,7 +10,10 @@ binding = "DB"
 database_name = "glueing-paddles-db"
 database_id = "bb1fba18-1d7c-45a4-86fa-cb3418ecb7e3"
 
+[[r2_buckets]]
+binding = "ANNOUNCEMENT_MEDIA"
+bucket_name = "glueing-paddles-announcements"
+
 # CREATOR_SECRET set via `wrangler secret put`
 # Non-secret config below
 [vars]
-

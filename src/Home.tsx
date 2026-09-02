@@ -50,7 +50,8 @@ export default function Home() {
       </div>
 
       <footer style={s.footer}>
-        <p>Click any project to see details and leave a comment.</p>
+        <p>Public announcement and chat board for Pendia LLC products.</p>
+        <a href="mailto:pendia-community@protonmail.com" style={s.footerLink}>pendia-community@protonmail.com</a>
       </footer>
     </div>
   )
@@ -69,5 +70,6 @@ const s: Record<string, React.CSSProperties> = {
   cardDesc: { fontSize: '13px', color: '#555', lineHeight: 1.5, flex: 1 },
   tags: { display: 'flex', gap: '6px', flexWrap: 'wrap' as const },
   tag: { fontSize: '11px', background: '#e8f0fe', color: '#5469d4', padding: '3px 8px', borderRadius: '20px' },
-  footer: { maxWidth: '1000px', margin: '32px auto 0', textAlign: 'center' as const, color: '#999', fontSize: '13px' },
+  footer: { maxWidth: '1000px', margin: '32px auto 0', textAlign: 'center' as const, color: '#999', fontSize: '13px', display: 'grid', gap: '6px' },
+  footerLink: { color: '#5469d4', textDecoration: 'none' },
 }
