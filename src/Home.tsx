@@ -18,7 +18,7 @@ export default function Home() {
   const [projects, setProjects] = useState<Project[]>([])
 
   useEffect(() => {
-    fetch('/api/projects').then(r => r.json()).then(setProjects)
+    fetch('/api/projects').then(r => r.json() as Promise<Project[]>).then(setProjects)
   }, [])
 
   return (

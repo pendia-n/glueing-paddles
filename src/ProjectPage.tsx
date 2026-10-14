@@ -1,3 +1,4 @@
+import Whitelist from './Whitelist'
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
@@ -47,7 +48,7 @@ export default function ProjectPage() {
   const [project, setProject] = useState<Project | null>(null)
   const [comments, setComments] = useState<Comment[]>([])
   const [announcements, setAnnouncements] = useState<Announcement[]>([])
-  const [activeTab, setActiveTab] = useState<'chat' | 'announcements'>('chat')
+  const [activeTab, setActiveTab] = useState<'chat' | 'announcements' | 'whitelist'>('chat')
   const [author, setAuthor] = useState('')
   const [content, setContent] = useState('')
   const [creatorSecret, setCreatorSecret] = useState('')
@@ -58,20 +59,20 @@ export default function ProjectPage() {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    fetch(`/api/projects/${slug}`).then(r => r.json()).then(setProject)
+    fetch(`/api/projects/${slug}`).then(r => r.json() as Promise<Project>).then(setProject)
     loadComments()
     loadAnnouncements()
   }, [slug])
 
   const loadComments = () => {
     fetch(`/api/projects/${slug}/comments`)
-      .then(r => r.json())
+      .then(r => r.json() as Promise<Comment[]>)
       .then(setComments)
   }
 
   const loadAnnouncements = () => {
     fetch(`/api/projects/${slug}/announcements`)
-      .then(r => r.json())
+      .then(r => r.json() as Promise<Announcement[]>)
       .then(setAnnouncements)
   }
 
@@ -101,7 +102,7 @@ export default function ProjectPage() {
       setReplyingTo(null)
       loadComments()
     } else {
-      const d = await res.json()
+      const d = await res.json() as { error?: string }
       setError(d.error || 'Failed')
     }
   }
@@ -191,6 +192,7 @@ export default function ProjectPage() {
             >
               Announcements {announcements.length > 0 && `(${announcements.length})`}
             </button>
+            <button type="button" role="tab" aria-selected={activeTab === 'whitelist'} style={{ ...s.tab, ...(activeTab === 'whitelist' ? s.tabActive : {}) }} onClick={() => setActiveTab('whitelist')}>Whitelist</button>
           </div>
 
           {activeTab === 'chat' ? (
@@ -244,7 +246,7 @@ export default function ProjectPage() {
                 ))}
               </div>
             </>
-          ) : (
+          ) : activeTab === 'whitelist' ? <Whitelist key={slug} slug={slug!} name={project.name} /> : (
             <div style={s.announcementSection}>
               {announcements.length === 0 ? (
                 <p style={s.emptyAnnouncements}>No announcements yet.</p>
